@@ -17,16 +17,26 @@ can evaluate three different types of alarms, combine different readings arithme
 and logically group alarms.
 
 
+
+
 ***
 
 ## Installation 
-
 Installation guide tested for Ubuntu 18.04 LTS
 
-1. Set up an Apache Storm 2.0.0 cluster (https://storm.apache.org/releases/2.0.0/Setting-up-a-Storm-cluster.html)
-2. Setup the configuration database for the experiment (to be added)
-3. Download the pinscher.jar file
-4. Submit the topology for the specific experiment: 
+### MongoDB
+1. Follow [the instructions](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/) to install and start MongoDB. You might want to change the default port that Mongo listens on to something other than the default 27017.
+2. Make users with suitable roles. You'll want a generic account with read/write access for Doberman (and its plugins)
+
+### Kafka
+1. [Download](http://kafka.apache.org/quickstart) and start Kafka
+
+### Storm
+1. Follow [the instructions](https://storm.apache.org/releases/2.0.0/Setting-up-a-Storm-cluster.html) to set up an Apache Storm 2.0.0 cluster 
+
+### Pinscher
+1. Download the pinscher.jar file
+2. Submit the topology for the specific experiment: 
 `$STORM_PATH/bin/storm jar pinscher.jar <MONGO_URI> <EXPERIMENT_NAME>`
 
 ## Setup of the configuration database
